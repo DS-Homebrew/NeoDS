@@ -7,3 +7,6 @@
 *.nds
 *.o
 build
+# NeoDsConvert cross-platform build outputs
+*.o
+NeoDsConvert/bin/
