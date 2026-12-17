@@ -1,7 +1,6 @@
 #ifndef _DEFAULT_H
 #define _DEFAULT_H
 
-#include <malloc.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +8,8 @@
 typedef unsigned int UINT32;
 typedef unsigned short UINT16;
 typedef unsigned char UINT8;
-typedef UINT32 FPTR;
+#include <stdint.h>
+typedef uintptr_t FPTR;
 
 //mameHelper
 UINT8* memory_region(int region);

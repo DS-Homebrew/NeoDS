@@ -673,7 +673,7 @@ void cmc50_neogeo_gfx_decrypt(int extra_xor)
 /* svcchaos has an additional scramble on top of the standard CMC scrambling */
 void svcpcb_gfx_decrypt(void)
 {
-	static const UINT8 xor[ 4 ] = { 0x34, 0x21, 0xc4, 0xe9 };
+	static const UINT8 xor_key[ 4 ] = { 0x34, 0x21, 0xc4, 0xe9 };
 	int i;
 	int ofst;
 	int rom_size = memory_region_length( NEOGEO_REGION_SPRITES );
@@ -682,7 +682,7 @@ void svcpcb_gfx_decrypt(void)
 
 	for( i = 0; i < rom_size; i++ )
 	{
-		rom[ i ] ^= xor[ (i % 4) ];
+		rom[ i ] ^= xor_key[ (i % 4) ];
 	}
 	for( i = 0; i < rom_size; i += 4 )
 	{
@@ -722,7 +722,7 @@ void svcpcb_s1data_decrypt(void)
 /* Razoola & Halrin */
 void kf2k3pcb_gfx_decrypt(void)
 {
-	static const UINT8 xor[ 4 ] = { 0x34, 0x21, 0xc4, 0xe9 };
+	static const UINT8 xor_key[ 4 ] = { 0x34, 0x21, 0xc4, 0xe9 };
 	int i;
 	int ofst;
 	int rom_size = memory_region_length( NEOGEO_REGION_SPRITES );
@@ -731,7 +731,7 @@ void kf2k3pcb_gfx_decrypt(void)
 
 	for ( i = 0; i < rom_size; i++ )
 	{
-		rom[ i ] ^= xor[ (i % 4) ];
+		rom[ i ] ^= xor_key[ (i % 4) ];
 	}
 	for ( i = 0; i < rom_size; i+=4 )
 	{
