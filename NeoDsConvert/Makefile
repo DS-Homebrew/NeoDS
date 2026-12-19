@@ -8,7 +8,7 @@ ifeq ($(OS),Windows_NT)
 endif
 
 CFLAGS   := -O2 -std=gnu89 -IMinizip -INeoDsConvert
-CXXFLAGS := -O2 -Wno-write-strings -Wno-c++11-narrowing -IMinizip -INeoDsConvert
+CXXFLAGS := -O2 -Wno-write-strings -Wno-narrowing -IMinizip -INeoDsConvert
 LDFLAGS  := -lz
 
 CPP_SRCS := $(wildcard NeoDsConvert/*.cpp)
