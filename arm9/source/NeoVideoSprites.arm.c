@@ -467,6 +467,7 @@ void neoDrawSprites()
 							DMA_CR(3) = DMA_COPY_WORDS | (SPRITE_CACHE2_ENTRY_SIZE >> 2);
 							volatile u32 dummy = DMA_CR(3);
 							dummy = DMA_CR(3);
+							(void)dummy;
 							while(DMA_SRC(3) & DMA_BUSY) continue;
 							//and lock slot2 again
 							systemSlot2Lock();
@@ -574,6 +575,7 @@ void neoLoadSprites()
 		//wait for dma to stat
 		dummy = DMA_CR(3);
 		dummy = DMA_CR(3);
+		(void)dummy;
 		while(DMA_CR(3) & DMA_BUSY) continue;
 	}
 

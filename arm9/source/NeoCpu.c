@@ -178,7 +178,8 @@ void neoCpuInitMemoryTable()
 	}
 }
 
-static const char* cpuGetMemBase()
+#ifndef NEO_SHIPPING
+static __attribute__((unused)) const char* cpuGetMemBase()
 {
 	if(g_neo->cpu.membase == (u32)g_neo->pRom0) {
 		return "MainProgram";
@@ -193,6 +194,7 @@ static const char* cpuGetMemBase()
 		return "Unknown";
 	}
 }
+#endif
 
 u32 neoDebugCpuCheckPc(u32 pc)
 {

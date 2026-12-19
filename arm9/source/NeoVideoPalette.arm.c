@@ -44,7 +44,7 @@ void neoUpdatePalette()
 	g_startTransfer = 0xffffffff;
 	g_endTransfer = 0;
 	//if any of the first 16 palettes are dirty
-	g_loadFixed = *((u16*)&g_neo->paletteDirty[start]);
+	g_loadFixed = g_neo->paletteDirty[start] | (g_neo->paletteDirty[start + 1] << 8);
 	if(g_neo->paletteBank != g_paletteBank) {
 		g_loadFixed = 1;
 	}

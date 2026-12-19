@@ -698,6 +698,7 @@ static int DisaCmpm(int op)
   char deat[64]="",seat[64]="";
 
   type=(op>>12)&5;
+  (void)type;
   dea =(op>> 9)&7; dea|=8;
   size=(op>> 6)&3; if (size>=3) return 1;
   sea  = op&0x3f;
