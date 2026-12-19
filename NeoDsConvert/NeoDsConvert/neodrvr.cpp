@@ -3151,6 +3151,46 @@ ROM_START( pgoal )
 	ROM_LOAD16_BYTE( "219-c6.bin", 0x0800001, 0x200000, CRC(f57b4a1c) SHA1(875ca69afbc5304ec23f4bc9186abe92f477f6c8) ) /* Plane 2,3 */
 ROM_END
 
+ROM_START( ironclad )
+	ROM_REGION( 0x200000, NEOGEO_REGION_MAIN_CPU_CARTRIDGE, 0 )
+	ROM_LOAD16_WORD_SWAP( "proto_220-p1.p1", 0x000000, 0x200000, CRC(62a942c6) SHA1(68e743b2a7e5c5705b2d4d58790f0a4e8f3b2192) )
+
+	NEO_SFIX_128K( "proto_220-s1.s1", CRC(372fe217) SHA1(4a64430037b02f1b4714734d3487314e0b8b5c0c) )
+
+	NEO_BIOS_AUDIO_128K( "proto_220-m1.m1", CRC(3a08bb63) SHA1(9c58122f90c337300e65301f07938d7723476b59) )
+
+	ROM_REGION( 0x400000, NEOGEO_REGION_AUDIO_DATA_1, 0 )
+	ROM_LOAD( "proto_220-v1.v1", 0x000000, 0x400000, CRC(8f30a215) SHA1(789c650016107c64586a2352c444d95941736885) )
+
+	NO_DELTAT_REGION
+
+	ROM_REGION( 0x1000000, NEOGEO_REGION_SPRITES, ROMREGION_DISPOSE )
+	ROM_LOAD16_BYTE( "proto_220-c1.c1", 0x000000, 0x400000, CRC(9aa2b7dc) SHA1(2b26c16462a33d720312573501c587586c71b184) ) /* Plane 0,1 */
+	ROM_LOAD16_BYTE( "proto_220-c2.c2", 0x000001, 0x400000, CRC(8a2ad708) SHA1(7573155249c2463a280a527c079803f383194b1a) ) /* Plane 2,3 */
+	ROM_LOAD16_BYTE( "proto_220-c3.c3", 0x800000, 0x400000, CRC(d67fb15a) SHA1(48a048236d028c166251908141c3c9487791b741) ) /* Plane 0,1 */
+	ROM_LOAD16_BYTE( "proto_220-c4.c4", 0x800001, 0x400000, CRC(e73ea38b) SHA1(545d4a6f280b1817b8c04d2b0b0b9132189f90c4) ) /* Plane 2,3 */
+ROM_END
+
+ROM_START( ironclado )
+	ROM_REGION( 0x200000, NEOGEO_REGION_MAIN_CPU_CARTRIDGE, 0 )
+	ROM_LOAD16_WORD_SWAP( "220-p1a.bin", 0x000000, 0x200000, CRC(ce37e3a0) SHA1(01c13726e0c7f4d786b9fd3782834d2690177c25) )
+
+	NEO_SFIX_128K( "proto_220-s1.s1", CRC(372fe217) SHA1(4a64430037b02f1b4714734d3487314e0b8b5c0c) )
+
+	NEO_BIOS_AUDIO_128K( "proto_220-m1.m1", CRC(3a08bb63) SHA1(9c58122f90c337300e65301f07938d7723476b59) )
+
+	ROM_REGION( 0x400000, NEOGEO_REGION_AUDIO_DATA_1, 0 )
+	ROM_LOAD( "proto_220-v1.v1", 0x000000, 0x400000, CRC(8f30a215) SHA1(789c650016107c64586a2352c444d95941736885) )
+
+	NO_DELTAT_REGION
+
+	ROM_REGION( 0x1000000, NEOGEO_REGION_SPRITES, ROMREGION_DISPOSE )
+	ROM_LOAD16_BYTE( "proto_220-c1.c1", 0x000000, 0x400000, CRC(9aa2b7dc) SHA1(2b26c16462a33d720312573501c587586c71b184) ) /* Plane 0,1 */
+	ROM_LOAD16_BYTE( "proto_220-c2.c2", 0x000001, 0x400000, CRC(8a2ad708) SHA1(7573155249c2463a280a527c079803f383194b1a) ) /* Plane 2,3 */
+	ROM_LOAD16_BYTE( "proto_220-c3.c3", 0x800000, 0x400000, CRC(d67fb15a) SHA1(48a048236d028c166251908141c3c9487791b741) ) /* Plane 0,1 */
+	ROM_LOAD16_BYTE( "proto_220-c4.c4", 0x800001, 0x400000, CRC(e73ea38b) SHA1(545d4a6f280b1817b8c04d2b0b0b9132189f90c4) ) /* Plane 2,3 */
+ROM_END
+
 ROM_START( magdrop2 )
 	ROM_REGION( 0x100000, NEOGEO_REGION_MAIN_CPU_CARTRIDGE, 0 )
 	ROM_LOAD16_WORD_SWAP( "221-p1.bin", 0x000000, 0x80000, CRC(7be82353) SHA1(08ab39f52b893591c13a7d7aa26b20ce86e9ddf5) )
@@ -7121,6 +7161,8 @@ GAME( 1995, quizkof,  neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Q
 GAME( 1995, stakwin,  neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Stakes Winner / Stakes Winner - GI kinzen seihae no michi", 0 )
 GAME( 1996, ragnagrd, neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Ragnagard / Shin-Oh-Ken", 0 )
 GAME( 1996, pgoal,    neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Pleasure Goal / Futsal - 5 on 5 Mini Soccer", 0 )
+GAME( 1996, ironclad, neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Choutetsu Brikin'ger / Iron Clad (prototype)", 0 )
+GAME( 1996, ironclado, ironclad, neogeo,  neogeo,   neogeo,   ROT0, "Saurus", "Choutetsu Brikin'ger / Iron Clad (prototype, older)", 0 )
 GAME( 1996, stakwin2, neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Stakes Winner 2", 0 )
 GAME( 1997, shocktro, neogeo,   neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Shock Troopers (set 1)", 0 )
 GAME( 1997, shocktra, shocktro, neogeo,   neogeo,   neogeo,   ROT0, "Saurus", "Shock Troopers (set 2)", 0 )
