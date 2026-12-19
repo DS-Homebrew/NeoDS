@@ -681,7 +681,7 @@ void NeoRom::write(NeoGame* pGame)
 	char szFileName[1024];
 	char szRomName[16] = {0};
 
-	strcpy(szFileName, pGame->getName());
+	strcpy(szFileName, pGame->getBaseName());
 	strcat(szFileName, ".neo");
 
 	int audio2Offset = 0;
@@ -690,7 +690,7 @@ void NeoRom::write(NeoGame* pGame)
 	}
 
 	NeoRomWriter writer;
-	writer.open(szFileName, pGame->getName(), audio2Offset);
+	writer.open(szFileName, pGame->getBaseName(), audio2Offset);
 
 	int spriteCount = getRegionLength(NEOGEO_REGION_SPRITES) / 128;
 	int biosTileCount = getRegionLength(NEOGEO_REGION_FIXED_LAYER_BIOS) / 32;

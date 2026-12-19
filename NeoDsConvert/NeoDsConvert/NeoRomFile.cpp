@@ -17,7 +17,7 @@ NeoRomFile::NeoRomFile()
 bool NeoRomFile::open(NeoGame* pGame)
 {
 	char szFileName[1024] = "";
-	strcat(szFileName, pGame->getName());
+	strcat(szFileName, pGame->getBaseName());
 	strcat(szFileName, ".zip");
 
 	mRomFile = unzOpen(szFileName);
