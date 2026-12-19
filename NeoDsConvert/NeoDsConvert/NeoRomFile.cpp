@@ -6,7 +6,6 @@
 #include <vector>
 #include <stdio.h>
 #include <string.h>
-#include <malloc.h>
 
 NeoRomFile::NeoRomFile()
 {
@@ -43,12 +42,11 @@ bool NeoRomFile::open(NeoGame* pGame)
 	return true;
 }
 
-bool NeoRomFile::openSection(const char* szSectionName)
+bool NeoRomFile::tryLocateInChain(const char* szName)
 {
 	NeoRomFile* pFile = this;
-
 	while(pFile) {
-		if(unzLocateFile(pFile->mRomFile, szSectionName, 0) == UNZ_OK) {
+		if(unzLocateFile(pFile->mRomFile, szName, 0) == UNZ_OK) {
 			if(unzOpenCurrentFile(pFile->mRomFile) != UNZ_OK) {
 				return false;
 			}
@@ -58,21 +56,47 @@ bool NeoRomFile::openSection(const char* szSectionName)
 		pFile = pFile->mParent;
 	}
 	return false;
-	/*if(unzLocateFile(mBiosFile, szSectionName, 0) == UNZ_OK) {
-		if(unzOpenCurrentFile(mBiosFile) != UNZ_OK) {
-			return false;
-		}
-		mActiveFile = mBiosFile;
+}
+
+bool NeoRomFile::openSection(const char* szSectionName)
+{
+	// 1. Primary lookup: exact legacy MAME filename across child and parent zips
+	if(tryLocateInChain(szSectionName)) {
 		return true;
 	}
-	if(unzLocateFile(mRomFile, szSectionName, 0) == UNZ_OK) {
-		if(unzOpenCurrentFile(mRomFile) != UNZ_OK) {
-			return false;
+
+	// 2. Fallback lookup for modern MAME / Humble Bundle ROM filenames
+	char szAltName[256];
+	size_t len = strlen(szSectionName);
+	if(len < sizeof(szAltName)) {
+		if(strcmp(szSectionName, "sfix.sfx") == 0) {
+			if(tryLocateInChain("sfix.sfix")) {
+				return true;
+			}
+		} else if(len > 7 && strcmp(szSectionName + len - 4, ".bin") == 0) {
+			// Map e.g. "202-p1.bin" -> "202-p1.p1" or "202-c1.bin" -> "202-c1.c1"
+			const char* pSep = strrchr(szSectionName, '-');
+			const char* pUnderscore = strrchr(szSectionName, '_');
+			if(pUnderscore && (!pSep || pUnderscore > pSep)) {
+				pSep = pUnderscore;
+			}
+			if(pSep && (szSectionName + len - 4 - pSep) >= 3) {
+				size_t stemLen = len - 4;
+				memcpy(szAltName, szSectionName, stemLen);
+				szAltName[stemLen] = '.';
+				size_t tagLen = (szSectionName + stemLen) - (pSep + 1);
+				if(stemLen + 1 + tagLen < sizeof(szAltName)) {
+					memcpy(szAltName + stemLen + 1, pSep + 1, tagLen);
+					szAltName[stemLen + 1 + tagLen] = '\0';
+					if(tryLocateInChain(szAltName)) {
+						return true;
+					}
+				}
+			}
 		}
-		mActiveFile = mRomFile;
-		return true;
 	}
-	return false;*/
+
+	return false;
 }
 
 int NeoRomFile::readSection(void* buffer, int length)

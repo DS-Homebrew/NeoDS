@@ -1,20 +1,28 @@
-#ifndef _NEO_ROM_FILE_H
-#define _NEO_ROM_FILE_H
+#ifndef _NEOROMFILE_H
+#define _NEOROMFILE_H
 
-class NeoRomFile {
-public:
-	NeoRomFile();
-	bool open(NeoGame* pGame);
-	bool openSection(const char* szSectionName);
-	int readSection(void* buffer, int length);
-	void closeSection();
-	~NeoRomFile();
+#include "unzip.h"
+
+class NeoGame;
+
+class NeoRomFile
+{
 private:
 	unzFile mRomFile;
 	NeoRomFile* mParent;
 	NeoRomFile* mActive;
-	//unzFile mBiosFile;
-	//unzFile mActiveFile;
+
+	bool tryLocateInChain(const char* szName);
+
+public:
+	NeoRomFile();
+	~NeoRomFile();
+
+	bool open(NeoGame* pGame);
+
+	bool openSection(const char* szSectionName);
+	int readSection(void* buffer, int length);
+	void closeSection();
 };
 
 #endif
