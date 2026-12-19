@@ -79,14 +79,14 @@ TNeoVideoSize neoVideoGetSize();
 #define SCREEN_MIN_Y SCREEN_OFF_Y
 #define SCREEN_MAX_Y (SCREEN_SIZE_Y + SCREEN_OFF_Y)*/
 
-extern TNeoVideoBounds g_videoBounds DTCM_BSS;
+extern TNeoVideoBounds g_videoBounds;
 
 //#define SCREEN_FXMIN_X g_videoBounds.minX
 //#define SCREEN_FXMAX_X g_videoBounds.maxX
 //#define SCREEN_FXMIN_Y g_videoBounds.minY
 //#define SCREEN_FXMAX_Y g_videoBounds.maxY
 
-extern u16 g_frameCount DTCM_BSS;
+extern u16 g_frameCount;
 
 #define VCOUNT (*(volatile u16*)0x4000006)
 

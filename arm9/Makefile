@@ -120,7 +120,7 @@ LDFLAGS		:= -mthumb -mthumb-interwork $(LIBDIRSFLAGS) \
 		   -Wl,-Map,$(MAP) -Wl,--gc-sections -nostdlib \
 		   -Tarm9/ds_arm9_hi.mem \
 		   -T$(BLOCKSDS)/sys/crts/ds_arm9.ld \
-		   -Wl,--no-warn-rwx-segments \
+		   -Wl,--no-warn-rwx-segments -Wl,-z,noexecstack \
 		   -Wl,--defsym=vfprintf=__i_vfprintf -Wl,--defsym=vfscanf=__i_vfscanf \
 		   -Wl,--start-group $(LIBS) -lgcc -Wl,--end-group
 

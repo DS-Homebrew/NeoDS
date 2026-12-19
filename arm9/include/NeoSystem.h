@@ -330,7 +330,7 @@ register TNeoContext* g_neo asm("r7");
 
 #define NEO_SYSTEM_SECTION DTCM_BSS
 //#define NEO_SYSTEM_SECTION 
-extern TNeoContext g_neoContext NEO_SYSTEM_SECTION;
+extern TNeoContext g_neoContext;
 extern TNeoRomHeader g_header;
 
 static inline void neoClearContext() { g_neo = 0; }

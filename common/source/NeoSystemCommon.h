@@ -22,9 +22,6 @@
 #define TOKEN_PASTE3(a, b, c) TOKEN_PASTE3_INTERNAL(a, b, c)
 #define TOKEN_PASTE3_INTERNAL(a, b, c) a ## b ## c
 
-#define STATIC_ASSERT(x) \
-struct TOKEN_PASTE3(__STATICASSERTSTRUCT, __LINE__, __) { \
-	u8 staticAssert[(x) - 1]; \
-}
+#define STATIC_ASSERT(x) _Static_assert((x), #x)
 
 #endif

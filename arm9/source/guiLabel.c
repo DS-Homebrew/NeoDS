@@ -23,7 +23,7 @@ GUIOBJ_IMPLEMENT_END()
 
 void guiLabelSetText(TGuiLabel* this, const char* szText)
 {
-	strncpy(this->szText, szText, GUI_MAX_TEXT);
+	snprintf(this->szText, sizeof(this->szText), "%s", szText);
 	guiObjRenderDirty(&this->parent);
 }
 

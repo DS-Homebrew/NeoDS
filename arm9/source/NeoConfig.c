@@ -64,7 +64,7 @@ bool neoLoadConfig(const char* szFileName)
 	//load default values (will be over-written below if everything loads properly)
 	neoLoadDefaultConfig();
 
-	strncpy(g_szConfigFile, szFileName, sizeof(g_szConfigFile));
+	snprintf(g_szConfigFile, sizeof(g_szConfigFile), "%s", szFileName);
 	char* pExt = strrchr(g_szConfigFile, '.');
 	if(pExt) *pExt = 0;
 	strcat(g_szConfigFile, ".cfg");

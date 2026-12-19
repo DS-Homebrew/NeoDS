@@ -78,7 +78,7 @@ void guiMenuAddItem(TGuiMenu* this, const char* szText)
 	ASSERTMSG(this->itemCount < this->itemMax, "guiMenuAddItem: too many items (%d/%d)",
 		this->itemCount, this->itemMax);
 	TGuiMenuItem* pItem = &this->pItem[this->itemCount];
-	strncpy(pItem->szText, szText, GUI_MAX_TEXT);
+	snprintf(pItem->szText, sizeof(pItem->szText), "%s", szText);
 	this->itemCount++;
 	guiObjRenderDirty(&this->parent);
 }

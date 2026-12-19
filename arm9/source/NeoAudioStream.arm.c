@@ -155,7 +155,7 @@ void neoAudioStreamReset()
 		NEOIPC->adpcmQueuePos7[i] = 0;
 		NEOIPC->adpcmQueuePos9[i] = 0;
 		NEOIPC->adpcmaFinished[i] = 0;
-		memset(g_adpcmaBuffer[i], 0, NEO_ADPCMA_BUFFER_SIZE);
+		memset(g_adpcmaBuffer[i], 0, sizeof(g_adpcmaBuffer[i]));
 		memset(g_adpcmControl[i], 0, sizeof(TNeoAdpcmControl) * NEO_COMMAND_QUEUE_SIZE);
 		g_zeroFill[i] = 0;
 	}
